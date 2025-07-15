@@ -24,7 +24,11 @@ export type JsBundlerPlugin = {
 export type JsBundlerOptions = {
 	outputFormat?: "es" | "iife"
 	minify?: boolean
-	treeshake?: boolean
+	treeshake?: boolean|{
+		moduleSideEffects?: (
+			(id: string, external: boolean) => boolean
+		)|undefined
+	}
 	externals?: string[]
 
 	additionalPlugins?: JsBundlerPlugin[]
