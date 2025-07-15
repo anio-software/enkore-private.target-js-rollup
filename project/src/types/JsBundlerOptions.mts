@@ -2,7 +2,10 @@
 // NB: simplified type, in order to not have to include
 // all types defined in the "rollup" package
 //
-type ResolveResult = string|null
+type ResolveResult = string|null|{
+	id: string
+	external: boolean
+}
 
 type RollupPlugin = {
 	name: string
