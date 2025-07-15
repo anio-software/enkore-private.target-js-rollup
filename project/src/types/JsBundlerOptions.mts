@@ -2,11 +2,13 @@
 // NB: simplified type, in order to not have to include
 // all types defined in the "rollup" package
 //
+type ResolveResult = string|null
+
 type RollupPlugin = {
 	name: string
 
 	intro?: () => string
-	resolveId?: (id: string) => string|null|Promise<string|null>
+	resolveId?: (id: string) => ResolveResult|Promise<ResolveResult>
 	load?: (id: string) => string|null|Promise<string|null>
 	transform?: (code: string, id: string) => string|null|Promise<string|null>
 }
