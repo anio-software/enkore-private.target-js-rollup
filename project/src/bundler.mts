@@ -137,6 +137,10 @@ export async function bundler(
 				...filterPlugins(options.additionalPlugins, "post")
 			],
 			treeshake: (() => {
+				if (inputFileType !== "js") {
+					return false
+				}
+
 				// default is to not treeshake
 				if (isUndefined(options.treeshake)) {
 					return false
