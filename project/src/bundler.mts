@@ -19,7 +19,7 @@ import commonJs from "@rollup/plugin-commonjs"
 import dts from "rollup-plugin-dts"
 import terser from "@rollup/plugin-terser"
 
-import {isString} from "@anio-software/pkg.is"
+import {isString, isUndefined, isFunction} from "@anio-software/pkg.is"
 
 export type BundlerInputFileType = "js" | "dts"
 
@@ -136,7 +136,22 @@ export async function bundler(
 				...rollupPlugins,
 				...filterPlugins(options.additionalPlugins, "post")
 			],
-			treeshake: options.treeshake === true,
+			treeshake: (() => {
+				// default is to not treeshake
+				if (isUndefined(options.treeshake)) {
+					return false
+				} else if (options.treeshake === false) {
+					return false
+				} else if (options.treeshake === true) {
+					return true
+				} else if (isFunction(options.treeshake.moduleSideEffects)) {
+					return {
+						moduleSideEffects: options.treeshake.moduleSideEffects
+					}
+				}
+
+				return true
+			})(),
 			onLog
 		}
 
